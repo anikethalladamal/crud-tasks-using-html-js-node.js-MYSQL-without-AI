@@ -19,22 +19,20 @@ db.connect((error)=>{
 
 app.post("/register", (request, response)=>{
     const {firstName, lastName, emailId, password} = request.body;
+       console.log(request.body);
     const insSql="INSERT INTO users (firstName, lastName, emailId, password) VALUES (?,?,?,?)";
-    db.query(insSql, [firstName, lastName, emailId, password], (error)=>{
+    db.query(insSql, [firstName, lastName, emailId, password], (error, result)=>{
         if(error) {
             console.error(error);
             return response.status(500).json({
-                message: "Database error"
+                message:"Database error"
             });
         }
         response.json({
-            message: "User registered successfully" 
+            message:"User registered successfully" 
         });
     });
-});
-
-
-
+})
 
 app.listen(3000, ()=>{
     console.log("Server running on http://localhost:3000");
