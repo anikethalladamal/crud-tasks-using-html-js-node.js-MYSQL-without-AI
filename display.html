@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Display & Dialog Practice</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; line-height: 1.6; }
+    button { margin: 5px 5px 15px 0; padding: 8px 14px; cursor: pointer; }
+    .box { padding: 12px; border: 1px solid #ccc; background: #f9f9f9; min-height: 24px; }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Display & Dialog Practice</h2>
+
+  <!-- Buttons to trigger functions -->
+  <button onclick="testInnerHTML()">1. Test innerHTML</button>
+  <button onclick="testTextContent()">2. Test textContent</button>
+  <button onclick="testConsole()">3. Test console.log()</button>
+  <button onclick="testAlert()">4. Test alert()</button>
+  <button onclick="testConfirm()">5. Test confirm()</button>
+  <button onclick="testPrompt()">6. Test prompt()</button>
+
+  <!-- Output area on the webpage -->
+  <p><strong>Page Output:</strong></p>
+  <div id="output" class="box">Click a button above to see output here...</div>
+
+  <script>
+    const outputBox = document.getElementById("output");
+
+    // 1. innerHTML: Renders HTML tags inside the element
+    function testInnerHTML() {
+      outputBox.innerHTML = "<span style='color: green;'><strong>Success!</strong> HTML tags were rendered.</span>";
+    }
+
+    // 2. textContent: Renders raw text (ignores HTML tags safely)
+    function testTextContent() {
+      outputBox.textContent = "<strong>Notice:</strong> Tags are shown as plain text, not bold!";
+    }
+
+    // 3. console.log(): Prints to Developer Tools (Press F12 -> Console)
+    function testConsole() {
+      const sampleData = { topic: "JS Display", status: "Practicing" };
+      console.log("String message:", "Hello Console!");
+      console.table(sampleData);
+      outputBox.textContent = "Check your Browser Console (F12) to see the logged output.";
+    }
+
+    // 4. alert(): Simple pop-up notification
+    function testAlert() {
+      alert("This is an alert box! Execution pauses until you click OK.");
+    }
+
+    // 5. confirm(): Returns true (OK) or false (Cancel)
+    function testConfirm() {
+      const choice = confirm("Do you want to clear the output box?");
+      if (choice) {
+        outputBox.textContent = "Output is cleared!";
+      } else {
+        outputBox.textContent = "Clear action canceled.";
+      }
+    }
+
+    // 6. prompt(): Gets user text input (always returns a string or null)
+    function testPrompt() {
+      const userName = prompt("What is your name?", "Developer");
+      if (userName !== null && userName.trim() !== "") {
+        outputBox.innerHTML= `Welcome, <b>${userName}</b>!`;
+      } else {
+        outputBox.textContent = "No name entered.";
+      }
+    }
+  </script>
+
+</body>
+</html>
