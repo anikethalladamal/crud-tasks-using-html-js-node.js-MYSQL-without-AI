@@ -32,3 +32,34 @@ if (!response.ok) {
     }
     return false;
 }
+
+async function loadUsers(){
+    const usersTableBody = document.getElementById("usersTableBody");
+    const usersMessage = document.getElementById("usersMessage");
+    usersTableBody.replaceChildren();
+    usersMessage.textContent = "Loading users...";
+
+    try {
+        const response = await fetch("http://localhost:3000/users");
+        const users = await response.json();
+        if (!response.ok) {
+            throw new Error(users.message || "Could not retrieve users");
+        }
+
+        if (users.length === 0) {
+            usersMessage.textContent = "No users found.";
+            return;
+        }
+
+        users.forEach((user) => {
+            const row = usersTableBody.insertRow();
+            row.insertCell().textContent = user.firstName;
+            row.insertCell().textContent = user.lastName;
+            row.insertCell().textContent = user.emailId;
+        });
+        usersMessage.textContent = "";
+    } catch (error) {
+        console.error("User retrieval failed:", error);
+        usersMessage.textContent = error.message;
+    }
+}

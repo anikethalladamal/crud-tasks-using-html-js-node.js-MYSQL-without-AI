@@ -19,7 +19,7 @@ db.connect((error)=>{
 
 app.post("/register", (request, response)=>{
     const {firstName, lastName, emailId, password} = request.body;
-       console.log(request.body);
+      // console.log(request.body);
     const insSql="INSERT INTO users (firstName, lastName, emailId, password) VALUES (?,?,?,?)";
     db.query(insSql, [firstName, lastName, emailId, password], (error, result)=>{
         if(error) {
@@ -31,6 +31,19 @@ app.post("/register", (request, response)=>{
         response.json({
             message:"User registered successfully" 
         });
+    });
+})
+
+app.get("/users", (request, response)=>{
+    const selectSql = "SELECT firstName, lastName, emailId FROM users";
+    db.query(selectSql, (error, rows)=>{
+        if(error) {
+            console.error(error);
+            return response.status(500).json({
+                message:"Could not retrieve users"
+            });
+        }
+        response.json(rows);
     });
 })
 
