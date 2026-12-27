@@ -56,6 +56,7 @@ async function loadUsers(){
             row.insertCell().textContent = user.firstName;
             row.insertCell().textContent = user.lastName;
             row.insertCell().textContent = user.emailId;
+            row.insertCell().textContent = user.password;
         });
         usersMessage.textContent = "";
     } catch (error) {

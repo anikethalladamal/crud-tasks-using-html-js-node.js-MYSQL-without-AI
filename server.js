@@ -35,7 +35,7 @@ app.post("/register", (request, response)=>{
 })
 
 app.get("/users", (request, response)=>{
-    const selectSql = "SELECT firstName, lastName, emailId FROM users";
+    const selectSql = "SELECT * FROM users";
     db.query(selectSql, (error, rows)=>{
         if(error) {
             console.error(error);
